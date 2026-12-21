@@ -512,6 +512,25 @@ body{font-family:var(--fb);color:var(--ink);background:var(--off-white);-webkit-
   line-height:1.5;
 }
 .form-error{font-size:12px;color:#c0392b;margin-top:8px;display:none}
+/* Apply form (Dec 2026) */
+.cta-price{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.cta-price span{font-family:var(--fm);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--white);border:1px solid rgba(0,212,255,0.35);background:rgba(0,212,255,0.08);border-radius:4px;padding:7px 10px}
+.cta-price b{color:var(--cyan);font-weight:700}
+.apply-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apply-card .field-group label .opt{text-transform:none;letter-spacing:0;font-weight:400}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:0;padding:10px 8px;border:1.5px solid rgba(0,0,0,0.1);border-radius:4px;background:var(--off-white);font-family:var(--fb);font-size:13px;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.check-row{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);margin:-4px 0 14px;cursor:pointer}
+.check-row input{width:16px;height:16px;accent-color:var(--navy)}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dm-alt{margin-top:14px;padding:16px 18px;border-radius:8px;border:1px solid rgba(255,255,255,0.14);display:flex;align-items:center;gap:14px;justify-content:space-between}
+.dm-alt p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.45;margin:0}
+.dm-alt p strong{color:var(--white)}
+.dm-alt a{flex-shrink:0;font-family:var(--fd);font-weight:900;font-size:14px;letter-spacing:0.08em;text-transform:uppercase;color:var(--navy-deep);background:var(--cyan);text-decoration:none;padding:10px 14px;border-radius:4px}
+#apply-thanks{display:none}
+#apply-thanks .submit-btn{margin-top:18px}
+@media(max-width:680px){.apply-row{grid-template-columns:1fr}.dm-alt{flex-direction:column;align-items:stretch;text-align:left}.dm-alt a{text-align:center}}
 
 /* Thank you */
 .ty-icon{
@@ -712,19 +731,61 @@ footer{
         <span class="avail-dot"></span>
         <span class="avail-text">Taking on athletes · limited spots available</span>
       </div>
+      <div class="cta-price">
+        <span>Custom coaching <b>$500/month</b></span>
+        <span>Injury rehab &amp; return <b>$500/month</b></span>
+      </div>
     </div>
 
-    <!-- Enquiry: Instagram DM only -->
+    <!-- Enquiry: apply form (saves to the DBSP Hub) + Instagram DM -->
     <div>
       <div class="apply-card">
-        <p class="apply-card-title">DM me COACHING</p>
-        <p class="apply-card-sub">Send the word <strong>COACHING</strong> to @dbsportperformance on Instagram. Then let me know:</p>
-        <ul class="includes-list dm-checklist">
-          <li>Who you play for</li>
-          <li>What you're working towards</li>
-          <li>Your current training week (gym and field)</li>
-        </ul>
-        <a class="submit-btn dm-btn" href="https://ig.me/m/dbsportperformance" target="_blank" rel="noopener">Open Instagram DMs</a>
+        <div id="apply-form-state">
+          <p class="apply-card-title">Apply in 60 seconds</p>
+          <p class="apply-card-sub">A few quick questions so I know where you're at before we chat in DMs.</p>
+          <div class="hp-field" aria-hidden="true"><label>Website<input type="text" id="ap-website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="apply-row">
+            <div class="field-group"><label for="ap-name">Name</label><input type="text" id="ap-name" placeholder="First and last" autocomplete="name" maxlength="80"></div>
+            <div class="field-group"><label for="ap-ig">Instagram</label><input type="text" id="ap-ig" placeholder="@yourhandle" autocapitalize="off" autocorrect="off" maxlength="60"></div>
+          </div>
+          <div class="field-group">
+            <label>Sport</label>
+            <div class="seg" id="ap-sport">
+              <button type="button" data-v="Ultimate frisbee">Ultimate</button>
+              <button type="button" data-v="Rugby">Rugby</button>
+              <button type="button" data-v="Other">Other</button>
+            </div>
+            <input type="text" id="ap-sport-other" placeholder="What sport?" maxlength="40" style="display:none;margin-top:6px">
+          </div>
+          <div class="apply-row">
+            <div class="field-group"><label for="ap-team">Who do you play for?</label><input type="text" id="ap-team" placeholder="Club / team" maxlength="100"></div>
+            <div class="field-group"><label for="ap-level">Level</label>
+              <select id="ap-level"><option value="">Pick one</option><option>Social / club</option><option>State / rep</option><option>National</option><option>Pro / semi-pro</option></select>
+            </div>
+          </div>
+          <div class="field-group"><label for="ap-injuries">Injury history or current niggles</label><textarea id="ap-injuries" rows="2" placeholder="e.g. hammy strain last season, ankle rolls" maxlength="800"></textarea></div>
+          <label class="check-row"><input type="checkbox" id="ap-injured"> I'm injured right now and want help getting back</label>
+          <div class="field-group"><label for="ap-workons">What do you want to work on?</label><textarea id="ap-workons" rows="2" placeholder="e.g. top speed, staying on the park all season" maxlength="800"></textarea></div>
+          <div class="apply-row">
+            <div class="field-group"><label for="ap-next">Next big date</label>
+              <select id="ap-next"><option value="">Pick one</option><option>Trials / selection</option><option>Season start</option><option>Tournament</option><option>Nothing locked in</option></select>
+            </div>
+            <div class="field-group"><label for="ap-date">When <span class="opt">(optional)</span></label><input type="date" id="ap-date"></div>
+          </div>
+          <button class="submit-btn" id="ap-btn" type="button" onclick="handleApply()">Send application</button>
+          <p class="form-error" id="ap-error"></p>
+          <p class="form-note">Then DM me COACHING on Instagram and we'll go from there.</p>
+        </div>
+        <div id="apply-thanks">
+          <div class="ty-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+          <p class="ty-title">Got it</p>
+          <p class="ty-msg">Last step: send <strong>COACHING</strong> to @dbsportperformance on Instagram so I can pick it up from there.</p>
+          <a class="submit-btn dm-btn" href="https://ig.me/m/dbsportperformance" target="_blank" rel="noopener">Open Instagram DMs</a>
+        </div>
+      </div>
+      <div class="dm-alt">
+        <p><strong>Rather just DM?</strong> Send COACHING to @dbsportperformance.</p>
+        <a href="https://ig.me/m/dbsportperformance" target="_blank" rel="noopener">Open DMs</a>
       </div>
     </div>
   </div>
@@ -796,8 +857,8 @@ footer{
     <div class="process-steps">
       <div class="process-step">
         <div class="step-dot"><div class="step-num" style="color:var(--cyan);font-size:10px;font-family:var(--fm)">01</div></div>
-        <p class="step-label">DM COACHING</p>
-        <p class="step-sub">Send COACHING to @dbsportperformance on Instagram and answer a few quick questions</p>
+        <p class="step-label">Apply or DM</p>
+        <p class="step-sub">Fill in the quick form above or send COACHING to @dbsportperformance on Instagram</p>
       </div>
       <div class="process-step">
         <div class="step-dot"><div class="step-num" style="color:var(--cyan);font-size:10px;font-family:var(--fm)">02</div></div>
@@ -944,6 +1005,52 @@ footer{
 
 <script>
 const GUIDE_ENDPOINT    = "https://pfojdysbhnwxyjfgglls.supabase.co/functions/v1/send-guide-email";
+const APPLY_ENDPOINT    = "https://pfojdysbhnwxyjfgglls.supabase.co/functions/v1/submit-lead";
+
+// Coaching application: saves to the DBSP Hub, then sends them to Instagram DMs
+let apSport = "";
+document.querySelectorAll("#ap-sport button").forEach((b) => b.addEventListener("click", () => {
+  apSport = b.dataset.v;
+  document.querySelectorAll("#ap-sport button").forEach((x) => x.classList.toggle("on", x === b));
+  const o = document.getElementById("ap-sport-other");
+  o.style.display = apSport === "Other" ? "block" : "none";
+  if (apSport === "Other") o.focus();
+}));
+
+async function handleApply() {
+  const v = (id) => document.getElementById(id).value.trim();
+  const btn = document.getElementById("ap-btn");
+  const errEl = document.getElementById("ap-error");
+  const err = (m) => { errEl.textContent = m; errEl.style.display = "block"; };
+  errEl.style.display = "none";
+  if (!v("ap-name")) return err("Add your name.");
+  if (!v("ap-ig")) return err("Add your Instagram handle so I can find your DM.");
+  if (!apSport) return err("Pick your sport.");
+  if (!v("ap-team") && !v("ap-level")) return err("Let me know who you play for.");
+  if (!v("ap-workons")) return err("Tell me what you want to work on.");
+  btn.disabled = true;
+  btn.textContent = "Sending…";
+  try {
+    const res = await fetch(APPLY_ENDPOINT, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        name: v("ap-name"), instagram: v("ap-ig"), sport: apSport, sport_other: v("ap-sport-other"),
+        team: v("ap-team"), level: v("ap-level"), injuries: v("ap-injuries"),
+        injured_now: document.getElementById("ap-injured").checked, work_ons: v("ap-workons"),
+        next_type: v("ap-next"), next_date: v("ap-date"), website: v("ap-website"), source: "guide-page"
+      })
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(j.error || "Something went wrong. Try again, or DM me COACHING on Instagram.");
+    document.getElementById("apply-form-state").style.display = "none";
+    document.getElementById("apply-thanks").style.display = "block";
+  } catch (e) {
+    err(e.message);
+    btn.disabled = false;
+    btn.textContent = "Send application";
+  }
+}
 
 async function handleGuide() {
   const name  = document.getElementById("guide-name").value.trim();
